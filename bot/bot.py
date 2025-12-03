@@ -54,7 +54,13 @@ async def cmd_recharge(m: types.Message):
             bio.seek(0)
             await msg.answer_photo(photo=bio, caption=f'PIX - Pague usando seu app bancário. Valor: R${amount:.2f}\nTX: {tx_id}')
         elif qr_text:
-            await msg.answer(f'PIX (texto):\n```
+            await msg.answer(
+    "PIX (texto):\n"
+    "```\n"
+    f"{pix_code}\n"
+    "```"
+)
+
 {qr_text}
 ```', parse_mode='Markdown')
         else:
