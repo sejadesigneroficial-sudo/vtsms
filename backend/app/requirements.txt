@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+httpx
+python-dotenv
+qrcode[pil]
+SQLAlchemy==2.0.19
+asyncpg
+alembic
+pydantic
+python-multipart
