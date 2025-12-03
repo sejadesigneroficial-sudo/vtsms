@@ -47,26 +47,27 @@ async def cmd_recharge(m: types.Message):
         b64 = data.get('qr_image_base64')
         qr_text = data.get('qr_text')
         tx_id = data.get('tx_id')
-        if b64:
+       if b64:
     img_bytes = base64.b64decode(b64)
     bio = io.BytesIO(img_bytes)
     bio.name = 'pix.png'
     bio.seek(0)
     await msg.answer_photo(
         photo=bio,
-        caption=f'PIX - Pague usando seu app bancário. Valor: R${amount:.2f}\nTX: {tx_id}'
+        caption=f'PIX - Pague usando seu app bancário.\nValor: R${amount:.2f}\nTX: {tx_id}'
     )
+
 elif qr_text:
     await msg.answer(
-        f"PIX (texto):\n```\n{qr_text}\n```",
-        parse_mode="Markdown"
+        f'PIX (texto):\n```\n{qr_text}\n```',
+        parse_mode='Markdown'
     )
+
 else:
     await msg.answer('Falha ao obter QR da API.')
 
-await msg.answer(
-    'Aguarde confirmação automática. Você será notificado quando o pagamento for confirmado.'
-)
+await msg.answer('Aguarde confirmação automática. Você será notificado quando o pagamento for confirmado.')
+
 @dp.message_handler(lambda m: m.text == '📥 Receber SMS')
 async def cmd_receive_sms(m: types.Message):
     # Example: ask for service
